@@ -1,4 +1,9 @@
 {
   "name": "ImprovementRoulette",
-  "displayName": "ImprovementRoulette"
+  "displayName": "ImprovementRoulette",
+  "extra": {
+    "eas": {
+      "projectId": "bb7020ac-70d6-4f10-850c-2151a84c0769"
+    }
+  }
 }
