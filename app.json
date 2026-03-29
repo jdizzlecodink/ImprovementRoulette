@@ -8,5 +8,8 @@
   },
   "plugins": [
     "expo-sqlite"
-  ]
+  ],
+  "android": {
+    "package": "com.jdizzlecodink.improvementroulette"
+  }
 }

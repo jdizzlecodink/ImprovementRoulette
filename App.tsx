@@ -7,17 +7,20 @@
 
 import {Text,  StyleSheet,  View, Button, Alert, Image} from 'react-native';
 
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+//import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import {NavigationContainer} from "@react-navigation/native";
 
 import { supabase } from './utils/supabase'
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
 
 
 let test = supabase; //just to avoid unused import error
 
 
-const Stack = createNativeStackNavigator();
+//const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
 
 // function App() {
 //   const isDarkMode = useColorScheme() === 'dark';
@@ -57,9 +60,11 @@ function AppContent({navigation}) {   //was getting an error from the navigation
 
                     {/*footer / nav bar of the page*/}
 
-                    <Text>nav bar </Text>
+                    <Text>Footer</Text>
+                    {/*<Text>nav bar </Text>*/}
 
-                    <Button title={"deets"} onPress={() => navigation.navigate('Details')} />
+                    {/*<Button title={"deets"} onPress={() => navigation.navigate('Details')} />*/}
+
 
                 </View>
 
@@ -78,6 +83,14 @@ function DetailsScreen() {
     );
 }
 
+
+function SettingsScreen() {
+    return (
+        <View>
+            <Text>Settings Screen</Text>
+        </View>
+    );
+}
 
 
 function grabImprovement()
@@ -154,11 +167,59 @@ const styles = StyleSheet.create({
 
 export default function App() {
     return (
-        <NavigationContainer>
-            <Stack.Navigator>
-                <Stack.Screen name="Home" options={ {title : 'Home', headerShown : false} } component={AppContent} />
-                <Stack.Screen name="Details" options={ {title : 'Details', headerShown : true} }  component={DetailsScreen} />
-            </Stack.Navigator>
-        </NavigationContainer>
+        // <NavigationContainer>
+        //     <Stack.Navigator>
+        //         <Stack.Screen name="Home" options={ {title : 'Home', headerShown : false} } component={AppContent} />
+        //         <Stack.Screen name="Details" options={ {title : 'Details', headerShown : true} }  component={DetailsScreen} />
+        //     </Stack.Navigator>
+        // </NavigationContainer>
+
+    <NavigationContainer>
+        <Tab.Navigator>
+
+
+            <Tab.Screen name="Details" component={DetailsScreen} options={{
+
+                        headerShown: true,
+                        tabBarIcon: ({ color, size, focused }) => (
+                            <Ionicons
+                                name={focused ? 'albums' : 'albums-outline'}
+                                size={size}
+                                color={color}
+                            />
+                        ),
+                    }}
+            />
+
+            <Tab.Screen name="Home" component={AppContent}
+                        options={{
+                            headerShown: false,
+                            tabBarIcon: ({ color, size, focused }) => (
+                                <Ionicons
+                                    name={focused ? 'home' : 'home-outline'}
+                                    size={size}
+                                    color={color}
+                                />
+                            ),
+                        }}
+            />
+
+
+
+            <Tab.Screen name="Settings" component={SettingsScreen}
+                        options={{
+                            headerShown: true,
+                            tabBarIcon: ({ color, size, focused }) => (
+                                <Ionicons
+                                    name={focused ? 'settings' : 'settings-outline'}
+                                    size={size}
+                                    color={color}
+                                />
+                            ),
+                        }}
+            />
+
+        </Tab.Navigator>
+    </NavigationContainer>
     );
 }
