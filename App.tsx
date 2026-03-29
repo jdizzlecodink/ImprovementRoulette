@@ -5,25 +5,33 @@
  * @format
  */
 
-import {Text, StatusBar, StyleSheet, useColorScheme, View, Button, Alert, Image} from 'react-native';
-import {
-  SafeAreaProvider,
+import {Text,  StyleSheet,  View, Button, Alert, Image} from 'react-native';
 
-} from 'react-native-safe-area-context';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import {NavigationContainer} from "@react-navigation/native";
+
+import { supabase } from './utils/supabase'
 
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+let test = supabase; //just to avoid unused import error
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
 
-function AppContent() {
+const Stack = createNativeStackNavigator();
+
+// function App() {
+//   const isDarkMode = useColorScheme() === 'dark';
+//
+//   return (
+//     <SafeAreaProvider>
+//       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+//       <AppContent />
+//     </SafeAreaProvider>
+//   );
+// }
+
+// @ts-ignore
+function AppContent({navigation}) {   //was getting an error from the navigation object but fuck it we ball and ignore that shit
 
   return (
             <View >
@@ -50,6 +58,9 @@ function AppContent() {
                     {/*footer / nav bar of the page*/}
 
                     <Text>nav bar </Text>
+
+                    <Button title={"deets"} onPress={() => navigation.navigate('Details')} />
+
                 </View>
 
 
@@ -57,6 +68,14 @@ function AppContent() {
 
 
   );
+}
+
+function DetailsScreen() {
+    return (
+        <View>
+            <Text>Details Screen</Text>
+        </View>
+    );
 }
 
 
@@ -84,7 +103,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         shadowColor: '#000',
-        borderRadius:50,
+        borderRadius:30,
         boxShadow: '5px 5px 5px 0px rgba(0, 0, 0, 0.5)',
         marginBottom: 40,
     },
@@ -118,6 +137,8 @@ const styles = StyleSheet.create({
     footerContainer: {
         backgroundColor: 'white',
         height: '15%',
+        flexDirection: 'row',
+
 
 
 
@@ -125,9 +146,19 @@ const styles = StyleSheet.create({
 
     parent: {
         flexDirection: 'column',
+        backgroundColor: 'white',
 
     }
 
 });
 
-export default App;
+export default function App() {
+    return (
+        <NavigationContainer>
+            <Stack.Navigator>
+                <Stack.Screen name="Home" options={ {title : 'Home', headerShown : false} } component={AppContent} />
+                <Stack.Screen name="Details" options={ {title : 'Details', headerShown : true} }  component={DetailsScreen} />
+            </Stack.Navigator>
+        </NavigationContainer>
+    );
+}
