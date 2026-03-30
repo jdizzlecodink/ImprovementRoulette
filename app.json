@@ -1,15 +1,16 @@
 {
   "expo": {
-    "name": "improvementrouletteV2",
-    "slug": "improvementrouletteV2",
+    "name": "improvementroulette",
+    "slug": "improvementroulette",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "improvementroulettev2",
+    "scheme": "improvementroulette",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ascentia.improvementroulette"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +20,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.ascentia.improvementroulette"
     },
     "web": {
       "output": "static",
