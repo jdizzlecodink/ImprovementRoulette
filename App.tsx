@@ -14,9 +14,10 @@ import {NavigationContainer} from "@react-navigation/native";
 import { supabase } from './utils/supabase'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { useChallengeStore} from "./stores/challengeStores.ts";
+import {useEffect} from "react";
 
-
-let test = supabase; //just to avoid unused import error
+//let test = supabase; //just to avoid unused import error
 
 
 //const Stack = createNativeStackNavigator();
@@ -34,45 +35,72 @@ const Tab = createBottomTabNavigator();
 // }
 
 // @ts-ignore
-function AppContent({navigation}) {   //was getting an error from the navigation object but fuck it we ball and ignore that shit
+function AppContent({ navigation }: any) {
+    const challengeObj = useChallengeStore((state) => state.challenge);
+    const setChallenge = useChallengeStore((state) => state.setChallenge);
 
-  return (
-            <View >
+    const grabImprovement = async () => {
+        try {
+            const { data, error } = await supabase
+                .from('challenges')
+                .select('*');
 
-                <View style={styles.headerContainer}>
-                    {/*header of the page*/}
+            if (error) {
+                console.error(error);
+                Alert.alert("Error", "Failed to fetch challenge");
+                return;
+            }
 
-                    <Image  source={require('./imgs/impRouletteNoBG.png')}
-                            style={{width: 100, height: 100}}/>
-                    <Text style={styles.headerText}>
-                        Improvement Roulette
-                    </Text>
+            if (!data || data.length === 0) {
+                Alert.alert("No Challenges", "No challenges found in database");
+                return;
+            }
 
-                </View>
-                <View style={styles.bodyContainer}>
+            // pick a random challenge (better than always [0])
+            const random = data[Math.floor(Math.random() * data.length)];
 
-                    {/*body of the page*/}
-                    <Text style={ styles.instructionText }>Click the button below to get your daily improvement challenge.</Text>
-                    <Button  title="I'm Ready to Improve!" onPress={grabImprovement} />
+            setChallenge(random);
 
-                </View>
-                <View style={styles.footerContainer}>
+            Alert.alert(
+                "Daily Improvement",
+                `${random.challenge} (+${random.points} pts)`
+            );
 
-                    {/*footer / nav bar of the page*/}
+        } catch (err) {
+            console.error(err);
+            Alert.alert("Error", "Something went wrong");
+        }
+    };
 
-                    <Text>Footer</Text>
-                    {/*<Text>nav bar </Text>*/}
-
-                    {/*<Button title={"deets"} onPress={() => navigation.navigate('Details')} />*/}
-
-
-                </View>
-
-
+    return (
+        <View>
+            <View style={styles.headerContainer}>
+                <Image
+                    source={require('./imgs/impRouletteNoBG.png')}
+                    style={{ width: 100, height: 100 }}
+                />
+                <Text style={styles.headerText}>Improvement Roulette</Text>
             </View>
 
+            <View style={styles.bodyContainer}>
+                <Text style={styles.instructionText}>
+                    Click the button below to get your daily improvement challenge.
+                </Text>
 
-  );
+                <Button title="I'm Ready to Improve!" onPress={grabImprovement} />
+
+                {challengeObj && (
+                    <Text style={{ marginTop: 20 }}>
+                        Current: {challengeObj.challenge} ({challengeObj.points} pts)
+                    </Text>
+                )}
+            </View>
+
+            <View style={styles.footerContainer}>
+                <Text>Footer</Text>
+            </View>
+        </View>
+    );
 }
 
 function DetailsScreen() {
@@ -93,18 +121,44 @@ function SettingsScreen() {
 }
 
 
-function grabImprovement()
-{
+//  function grabImprovement()
+// {
+//
+// useEffect(() =>
+//
+//
+// {
+//
+// const fetchChallenges = async () => {
+//
+//     const {data, error} =
+//         supabase.from('challenges').select('challenge, points')  ;
+//
+//
+//     if(error)
+//     {
+//         console.error('kill yourself');
+//     }
+//     else{
+//         console.log(data, 'epic chungus win, kill yourself');
+//     }
+//     setChallenge(data || []);
+// }
+//
+//
+// });
 
 
-    //in theory this is where we grab the improvement challenge
-    let test = "this is where the challenge will be, preferably in a card with an animation or something. ";
 
 
-
-    Alert.alert("Daily Improvement", test);
-}
-
+//     //in theory this is where we grab the improvement challenge
+//     let test = "this is where the challenge will be, preferably in a card with an animation or something. ";
+//
+//
+//
+//     Alert.alert("Daily Improvement", test);
+// }
+//
 
 
 const styles = StyleSheet.create({
